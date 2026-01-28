@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Tailwind CSS Animation Showcase</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeOut {
+            from { opacity: 1; }
+            to { opacity: 0; }
+        }
+
+        @keyframes slideInLeft {
+            from { transform: translateX(-100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        @keyframes slideInRight {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        @keyframes slideInUp {
+            from { transform: translateY(100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes slideInDown {
+            from { transform: translateY(-100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes zoomIn {
+            from { transform: scale(0); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes zoomOut {
+            from { transform: scale(1); opacity: 1; }
+            to { transform: scale(0); opacity: 0; }
+        }
+
+        @keyframes rotateIn {
+            from { transform: rotate(-200deg) scale(0); opacity: 0; }
+            to { transform: rotate(0) scale(1); opacity: 1; }
+        }
+
+        @keyframes flip {
+            from { transform: perspective(400px) rotateY(-360deg); }
+            to { transform: perspective(400px) rotateY(0); }
+        }
+
+        @keyframes flipX {
+            from { transform: perspective(400px) rotateX(-360deg); }
+            to { transform: perspective(400px) rotateX(0); }
+        }
+
+        @keyframes swing {
+            20% { transform: rotate(15deg); }
+            40% { transform: rotate(-10deg); }
+            60% { transform: rotate(5deg); }
+            80% { transform: rotate(-5deg); }
+            100% { transform: rotate(0deg); }
+        }
+
+        @keyframes wobble {
+            0%, 100% { transform: translateX(0); }
+            15% { transform: translateX(-25px) rotate(-5deg); }
+            30% { transform: translateX(20px) rotate(3deg); }
+            45% { transform: translateX(-15px) rotate(-3deg); }
+            60% { transform: translateX(10px) rotate(2deg); }
+            75% { transform: translateX(-5px) rotate(-1deg); }
+        }
+
+        @keyframes jello {
+            0%, 100% { transform: skewX(0deg) skewY(0deg); }
+            30% { transform: skewX(25deg) skewY(25deg); }
+            40% { transform: skewX(-20deg) skewY(-20deg); }
+            50% { transform: skewX(15deg) skewY(15deg); }
+            65% { transform: skewX(-10deg) skewY(-10deg); }
+            75% { transform: skewX(5deg) skewY(5deg); }
+        }
+
+        @keyframes heartBeat {
+            0%, 100% { transform: scale(1); }
+            14% { transform: scale(1.3); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.3); }
+            70% { transform: scale(1); }
+        }
+
+        @keyframes flash {
+            0%, 50%, 100% { opacity: 1; }
+            25%, 75% { opacity: 0; }
+        }
+
+        @keyframes rubberBand {
+            0%, 100% { transform: scale(1); }
+            30% { transform: scaleX(1.25) scaleY(0.75); }
+            40% { transform: scaleX(0.75) scaleY(1.25); }
+            50% { transform: scaleX(1.15) scaleY(0.85); }
+            65% { transform: scaleX(0.95) scaleY(1.05); }
+            75% { transform: scaleX(1.05) scaleY(0.95); }
+        }
+
+        @keyframes shakeX {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-10px); }
+            20%, 40%, 60%, 80% { transform: translateX(10px); }
+        }
+
+        @keyframes shakeY {
+            0%, 100% { transform: translateY(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateY(-10px); }
+            20%, 40%, 60%, 80% { transform: translateY(10px); }
+        }
+
+        @keyframes tada {
+            0%, 100% { transform: scale(1) rotate(0); }
+            10%, 20% { transform: scale(0.9) rotate(-3deg); }
+            30%, 50%, 70%, 90% { transform: scale(1.1) rotate(3deg); }
+            40%, 60%, 80% { transform: scale(1.1) rotate(-3deg); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes glowing {
+            0%, 100% { box-shadow: 0 0 5px rgba(255, 255, 255, 0.5); }
+            50% { box-shadow: 0 0 30px rgba(255, 255, 255, 1), 0 0 40px rgba(59, 130, 246, 0.8); }
+        }
+
+        @keyframes kenBurns {
+            0% { transform: scale(1) translate(0, 0); }
+            100% { transform: scale(1.2) translate(10px, 10px); }
+        }
+
+        @keyframes rollIn {
+            0% { opacity: 0; transform: translateX(-100%) rotate(-120deg); }
+            100% { opacity: 1; transform: translateX(0) rotate(0); }
+        }
+
+        @keyframes lightSpeed {
+            0% { transform: translateX(-100%) skewX(-30deg); opacity: 0; }
+            60% { transform: skewX(20deg); opacity: 1; }
+            80% { transform: skewX(-5deg); }
+            100% { transform: translateX(0) skewX(0deg); }
+        }
+
+        /* Animation Classes */
+        .animate-fade-in { animation: fadeIn 1s ease-out; }
+        .animate-fade-out { animation: fadeOut 1s ease-out; }
+        .animate-slide-in-left { animation: slideInLeft 0.8s ease-out; }
+        .animate-slide-in-right { animation: slideInRight 0.8s ease-out; }
+        .animate-slide-in-up { animation: slideInUp 0.8s ease-out; }
+        .animate-slide-in-down { animation: slideInDown 0.8s ease-out; }
+        .animate-zoom-in { animation: zoomIn 0.6s ease-out; }
+        .animate-zoom-out { animation: zoomOut 0.6s ease-out; }
+        .animate-rotate-in { animation: rotateIn 0.8s ease-out; }
+        .animate-flip { animation: flip 1s ease-out; }
+        .animate-flip-x { animation: flipX 1s ease-out; }
+        .animate-swing { animation: swing 1s ease-out; }
+        .animate-wobble { animation: wobble 1s ease-out; }
+        .animate-jello { animation: jello 1s ease-out; }
+        .animate-heart-beat { animation: heartBeat 1s ease-out; }
+        .animate-flash { animation: flash 1s ease-out; }
+        .animate-rubber-band { animation: rubberBand 1s ease-out; }
+        .animate-shake-x { animation: shakeX 0.8s ease-out; }
+        .animate-shake-y { animation: shakeY 0.8s ease-out; }
+        .animate-tada { animation: tada 1s ease-out; }
+        .animate-float { animation: float 3s ease-in-out infinite; }
+        .animate-glowing { animation: glowing 2s ease-in-out infinite; }
+        .animate-ken-burns { animation: kenBurns 10s ease-in-out infinite alternate; }
+        .animate-roll-in { animation: rollIn 1s ease-out; }
+        .animate-light-speed { animation: lightSpeed 1s ease-out; }
+
+        /* Hover Animations */
+        .hover-scale:hover { transform: scale(1.1); transition: transform 0.3s ease; }
+        .hover-rotate:hover { transform: rotate(5deg); transition: transform 0.3s ease; }
+        .hover-skew:hover { transform: skewX(-5deg); transition: transform 0.3s ease; }
+        .hover-translate:hover { transform: translateY(-10px); transition: transform 0.3s ease; }
+        .hover-brightness:hover { filter: brightness(1.2); transition: filter 0.3s ease; }
+        .hover-blur:hover { filter: blur(2px); transition: filter 0.3s ease; }
+        .hover-grayscale:hover { filter: grayscale(100%); transition: filter 0.3s ease; }
+        .hover-sepia:hover { filter: sepia(100%); transition: filter 0.3s ease; }
+
+        .gallery-item {
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .animation-label {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.8), transparent);
+            color: white;
+            padding: 0.75rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        /* Restart animation on click */
+        .restart {
+            animation: none !important;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 min-h-screen p-8">
+    <div class="max-w-7xl mx-auto">
+        <!-- Header -->
+        <div class="text-center mb-12">
+            <h1 class="text-5xl md:text-7xl font-bold text-white mb-4 animate-fade-in">
+                Complete Tailwind CSS Animation Showcase
+            </h1>
+            <p class="text-xl text-slate-300 animate-slide-in-up">
+                Click any image to restart its animation
+            </p>
+        </div>
+
+        <!-- Built-in Tailwind Animations -->
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold text-white mb-6 border-b-2 border-purple-500 pb-2">
+                1. Built-in Tailwind Animations
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Spin -->
+                <div class="gallery-item bg-white/10 backdrop-blur-lg rounded-2xl overflow-hidden h-64">
+                    <div class="animation-label">Spin Animation</div>
+                    <div class="flex items-center justify-center h-full">
+                        <img src="D:\ITOL Diploma\Tailwind-CSS\images\background.webp" alt="A lion " class="w-32 h-32 rounded-full animate-spin animation-duration-3s">
+                    </div>
+                </div>
+
+                <!-- Ping -->
+                <div class="gallery-item bg-white/10 backdrop-blur-lg rounded-2xl overflow-hidden h-64">
+                    <div class="animation-label">Ping Animation</div>
+                    <div class="flex items-center justify-center h-full">
+                        <span class="relative flex h-32 w-32">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75">
+                                <img src="D:\ITOL Diploma\Tailwind-CSS\images\leopard-163035.jpg" alt="Leopard" class="w-full h-full rounded-full object-cover">
+                            </span>
+                            <span class="relative inline-flex rounded-full h-32 w-32">
+                                <img src="D:\ITOL Diploma\Tailwind-CSS\images\leopard-163035.jpg" alt="Leopard" class="w-full h-full rounded-full object-cover">
+                            </span>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Pulse -->
+                <div class="gallery-item bg-white/10 backdrop-blur-lg rounded-2xl overflow-hidden h-64">
+                    <div class="animation-label">Pulse Animation</div>
+                    <div class="flex items-center justify-center h-full">
+                        <img src="D:\ITOL Diploma\Tailwind-CSS\images\lynx-8443540.jpg" alt="Lynx" class="w-48 h-48 rounded-2xl animate-pulse object-cover">
+                    </div>
+                </div>
+
+                <!-- Bounce -->
+                <div class="gallery-item bg-white/10 backdrop-blur-lg rounded-2xl overflow-hidden h-64">
+                    <div class="animation-label">Bounce Animation</div>
+                    <div class="flex items-center justify-center h-full">
+                        <img src="D:\ITOL Diploma\Tailwind-CSS\images\fox-985292.jpg" alt="Fox" class="w-48 h-48 rounded-2xl animate-bounce object-cover">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Fade Animations -->
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold text-white mb-6 border-b-2 border-blue-500 pb-2">
+                2. Fade Animations
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Fade In -->
+                <div class="gallery-item bg-white/10 backdrop-blur-lg rounded-2xl overflow-hidden h-80">
+                    <div class="animation-label">Fade In</div>
+                    <img src="D:\ITOL Diploma\Tailwind-CSS\images\elephants-1900332.jpg" alt="Elephants" class="animate-fade-in">
+                </div>
+
+                <!-- Fade Out then In (looping effect) -->
+                <div class="gallery-item bg-white/10 backdrop-blur-lg rounded-2xl overflow-hidden h-80">
+                    <div class="animation-label">Fade Out</div>
+                    <img src="D:\ITOL Diploma\Tailwind-CSS\images\kingfisher-9399869.jpg" alt="Kingfisher" class="animate-fade-out">
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide Animations -->
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold text-white mb-6 border-b-2 border-green-500 pb-2">
+                3. Slide Animations
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Slide In Left -->
+                <div class="gallery-item bg-white/10 backdrop-blur-lg rounded-2xl overflow-hidden h-64">
+                    <div class="animation-label">Slide In Left</div>
+                    <img src="D:\ITOL Diploma\Tailwind-CSS\images\deer-4693574.jpg" alt="Deer" class="animate-slide-in-left">
+                </div>
+
+                <!-- Slide In Right -->
+                <div class="gallery-item bg-white/10 backdrop-blur-lg rounded-2xl overflow-hidden h-64">
+                    <div class="animation-label">Slide In Right</div>
+                    <img src="D:\ITOL Diploma\Tailwind-CSS\images\gazelle-3758346.jpg" alt="Gazelle" class="animate-slide-in-right">
+                </div>
+
+                <!-- Slide In Up -->
+                <div class="gallery-item bg-white/10 backdrop-blur-lg rounded-2xl overflow-hidden h-64">
+                    <div class="animation-label">Slide In Up</div>
+                    <img src="D:\ITOL Diploma\Tailwind-CSS\images\buzzard-554486.jpg" alt="Buzzard" class="animate-slide-in-up">
+                </div>
+
+                <!-- Slide In Down -->
+                <div class="gallery-item bg-white/10 backdrop-blur-lg rounded-2xl overflow-hidden h-64">
+                    <div class="animation-label">Slide In Down</div>
+                    <img src="D:\ITOL Diploma\Tailwind-CSS\images\fox-985292.jpg" alt="Fox" class="animate-slide-in-down">
+                </div>
+            </div>
+        </section>
+
+        <!-- Zoom & Scale Animations -->
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold text-white mb-6 border-b-2 border-pink-500 pb-2">
+                4. Zoom & Scale Animations
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Zoom In -->
+                <div class="gallery-item bg-white/10 backdrop-blur-lg rounded-2xl overflow-hidden h-72">
+                    <div class="animation-label">Zoom In</div>
+                    <img src="D:\ITOL Diploma\Tailwind-CSS\images\lion-2820443.jpg" alt="Lion" class="animate-zoom-in">
+                </div>
+
+                <!-- Zoom Out -->
+                <div class="gallery-item bg-white/10 backdrop-blur-lg rounded-2xl overflow-hidden h-72">
+                    <div class="animation-label">Zoom Out</div>
+                    <img src="D:\ITOL Diploma\Tailwind-CSS\images\leopard-163035.jpg" alt="Leopard" class="animate-zoom-out">
+                </div>
+
+                <!-- Rubber Band -->
+                <div class="gallery-item bg-white/10 backdrop-blur-lg rounded-2xl overflow-hidden h-72">
+                    <div class="animation-label">Rubber Band</div>
+                    <img src="D:\ITOL Diploma\Tailwind-CSS\images\lynx-8443540.jpg" alt="Lynx" class="animate-rubber-band">
+                </div>
+            </div>
+        </section>
+
+        <!-- Rotation Animations -->
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold text-white mb-6 border-b-2 border-yellow-500 pb-2">
+                5. Rotation & Flip Animations
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Rotate In -->
+                <div class="gallery-item bg-white/10 backdrop-blur-lg rounded-2xl overflow-hidden h-64">
+                    <div class="animation-label">Rotate In</div>
+                    <img src="D:\ITOL Diploma\Tailwind-CSS\images\elephants-1900332.jpg" alt="Elephants" class="animate-rotate-in">
+                </div>
+
+                <!-- Flip -->
+                <div class="gallery-item bg-white/10 backdrop-blur-lg rounded-2xl overflow-hidden h-64">
+                    <div class="animation-label">Flip Y</div>
+                    <img src="D:\ITOL Diploma\Tailwind-CSS\images\kingfisher-9399869.jpg" alt="Kingfisher" class="animate-flip">
+                </div>
+
+                <!-- Flip X -->
+                <div class="gallery-item bg-white/10 backdrop-blur-lg rounded-2xl overflow-hidden h-64">
+                    <div class="animation-label">Flip X</div>
+                    <img src="D:\ITOL Diploma\Tailwind-CSS\images\deer-4693574.jpg" alt="Deer" class="animate-flip-x">
+                </div>
+
+                <!-- Roll In -->
+                <div class="gallery-item bg-white/10 backdrop-blur-lg rounded-2xl overflow-hidden h-64">
+                    <div class="animation-label">Roll In</div>
+                    <img src="D:\ITOL Diploma\Tailwind-CSS\images\gazelle-3758346.jpg" alt="Gazelle" class="animate-roll-in">
+                </div>
+            </div>
+        </section>
+
+        <!-- Attention Seekers -->
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold text-white mb-6 border-b-2 border-red-500 pb-2">
+                6. Attention Seeking Animations
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Swing -->
+                <div class="gallery-item bg-white/10 backdrop-blur-lg rounded-2xl overflow-hidden h-64">
+                    <div class="animation-label">Swing</div>
+                    <img src="D:\ITOL Diploma\Tailwind-CSS\images\buzzard-554486.jpg" alt="Buzzard" class="animate-swing">
+                </div>
+
+                <!-- Wobble -->
+                <div class="gallery-item bg-white/10 backdrop-blur-lg rounded-2xl overflow-hidden h-64">
+                    <div class="animation-label">Wobble</div>
+                    <img src="D:\ITOL Diploma\Tailwind-CSS\images\fox-985292.jpg" alt="Fox" class="animate-wobble">
+                </div>
+
+                <!-- Jello -->
+                <div class="gallery-item bg-white/10 backdrop-blur-lg rounded-2xl overflow-hidden h-64">
+                    <div class="animation-label">Jello</div>
+                    <img src="D:\ITOL Diploma\Tailwind-CSS\images\lion-2820443.jpg" alt="Lion" class="animate-jello">
+                </div>
+
+                <!-- Tada -->
+                <div class="gallery-item bg-white/10 backdrop-blur-lg rounded-2xl overflow-hidden h-64">
+                    <div class="animation-label">Tada</div>
+                    <img src="D:\ITOL Diploma\Tailwind-CSS\images\leopard-163035.jpg" alt="Leopard" class="animate-tada">
+                </div>
+
+                <!-- Heart Beat -->
+                <div class="gallery-item bg-white/10 backdrop-blur-lg rounded-2xl overflow-hidden h-64">
+                    <div class="animation-label">Heart Beat</div>
+                    <img src="D:\ITOL Diploma\Tailwind-CSS\images\lynx-8443540.jpg" alt="Lynx" class="animate-heart-beat">
+                </div>
+
+                <!-- Flash -->
+                <div class="gallery-item bg-white/10 backdrop-blur-lg rounded-2xl overflow-hidden h-64">
+                    <div class="animation-label">Flash</div>
+                    <img src="D:\ITOL Diploma\Tailwind-CSS\images\elephants-1900332.jpg" alt="Elephants" class="animate-flash">
+                </div>
+
+                <!-- Shake X -->
+                <div class="gallery-item bg-white/10 backdrop-blur-lg rounded-2xl overflow-hidden h-64">
+                    <div class="animation-label">Shake X</div>
+                    <img src="D:\ITOL Diploma\Tailwind-CSS\images\kingfisher-9399869.jpg" alt="Kingfisher" class="animate-shake-x">
+                </div>
+
+                <!-- Shake Y -->
+                <div class="gallery-item bg-white/10 backdrop-blur-lg rounded-2xl overflow-hidden h-64">
+                    <div class="animation-label">Shake Y</div>
+                    <img src="D:\ITOL Diploma\Tailwind-CSS\images\deer-4693574.jpg" alt="Deer" class="animate-shake-y">
+                </div>
+            </div>
+        </section>
+
+        <!-- Special Effects -->
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold text-white mb-6 border-b-2 border-cyan-500 pb-2">
+                7. Special Effects
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Float -->
+                <div class="gallery-item bg-white/10 backdrop-blur-lg rounded-2xl overflow-hidden h-72">
+                    <div class="animation-label">Float (Infinite)</div>
+                    <img src="D:\ITOL Diploma\Tailwind-CSS\images\gazelle-3758346.jpg" alt="Gazelle" class="animate-float">
+                </div>
+
+                <!-- Glowing -->
+                <div class="gallery-item bg-white/10 backdrop-blur-lg rounded-2xl overflow-hidden h-72">
+                    <div class="animation-label">Glowing (Infinite)</div>
+                    <img src="D:\ITOL Diploma\Tailwind-CSS\images\buzzard-554486.jpg" alt="Buzzard" class="animate-glowing rounded-2xl">
+                </div>
+
+                <!-- Ken Burns -->
+                <div class="gallery-item bg-white/10 backdrop-blur-lg rounded-2xl overflow-hidden h-72">
+                    <div class="animation-label">Ken Burns (Infinite)</div>
+                    <img src="D:\ITOL Diploma\Tailwind-CSS\images\fox-985292.jpg" alt="Fox" class="animate-ken-burns">
+                </div>
+
+                <!-- Light Speed -->
+                <div class="gallery-item bg-white/10 backdrop-blur-lg rounded-2xl overflow-hidden h-72">
+                    <div class="animation-label">Light Speed</div>
+                    <img src="D:\ITOL Diploma\Tailwind-CSS\images\lion-2820443.jpg" alt="Lion" class="animate-light-speed">
+                </div>
+            </div>
+        </section>
+
+        <!-- Hover Animations -->
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold text-white mb-6 border-b-2 border-orange-500 pb-2">
+                8. Hover Animations (Hover Over Images)
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Hover Scale -->
+                <div class="gallery-item bg-white/10 backdrop-blur-lg rounded-2xl overflow-hidden h-64">
+                    <div class="animation-label">Hover: Scale</div>
+                    <img src="D:\ITOL Diploma\Tailwind-CSS\images\leopard-163035.jpg" alt="Leopard" class="hover-scale">
+                </div>
+
+                <!-- Hover Rotate -->
+                <div class="gallery-item bg-white/10 backdrop-blur-lg rounded-2xl overflow-hidden h-64">
+                    <div class="animation-label">Hover: Rotate</div>
+                    <img src="D:\ITOL Diploma\Tailwind-CSS\images\lynx-8443540.jpg" alt="Lynx" class="hover-rotate">
+                </div>
+
+                <!-- Hover Skew -->
+                <div class="gallery-item bg-white/10 backdrop-blur-lg rounded-2xl overflow-hidden h-64">
+                    <div class="animation-label">Hover: Skew</div>
+                    <img src="D:\ITOL Diploma\Tailwind-CSS\images\elephants-1900332.jpg" alt="Elephants" class="hover-skew">
+                </div>
+
+                <!-- Hover Translate -->
+                <div class="gallery-item bg-white/10 backdrop-blur-lg rounded-2xl overflow-hidden h-64">
+                    <div class="animation-label">Hover: Translate Up</div>
+                    <img src="D:\ITOL Diploma\Tailwind-CSS\images\kingfisher-9399869.jpg" alt="Kingfisher" class="hover-translate">
+                </div>
+
+                <!-- Hover Brightness -->
+                <div class="gallery-item bg-white/10 backdrop-blur-lg rounded-2xl overflow-hidden h-64">
+                    <div class="animation-label">Hover: Brightness</div>
+                    <img src="D:\ITOL Diploma\Tailwind-CSS\images\deer-4693574.jpg" alt="Deer" class="hover-brightness">
+                </div>
+
+                <!-- Hover Blur -->
+                <div class="gallery-item bg-white/10 backdrop-blur-lg rounded-2xl overflow-hidden h-64">
+                    <div class="animation-label">Hover: Blur</div>
+                    <img src="D:\ITOL Diploma\Tailwind-CSS\images\gazelle-3758346.jpg" alt="Gazelle" class="hover-blur">
+                </div>
+
+                <!-- Hover Grayscale -->
+                <div class="gallery-item bg-white/10 backdrop-blur-lg rounded-2xl overflow-hidden h-64">
+                    <div class="animation-label">Hover: Grayscale</div>
+                    <img src="D:\ITOL Diploma\Tailwind-CSS\images\buzzard-554486.jpg" alt="Buzzard" class="hover-grayscale">
+                </div>
+
+                <!-- Hover Sepia -->
+                <div class="gallery-item bg-white/10 backdrop-blur-lg rounded-2xl overflow-hidden h-64">
+                    <div class="animation-label">Hover: Sepia</div>
+                    <img src="D:\ITOL Diploma\Tailwind-CSS\images\fox-985292.jpg" alt="Fox" class="hover-sepia">
+                </div>
+            </div>
+        </section>
+
+        <!-- Transition Timing Functions -->
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold text-white mb-6 border-b-2 border-indigo-500 pb-2">
+                9. Transition Timing Functions (Hover to See)
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Linear -->
+                <div class="gallery-item bg-white/10 backdrop-blur-lg rounded-2xl overflow-hidden h-64">
+                    <div class="animation-label">Ease: Linear</div>
+                    <img src="D:\ITOL Diploma\Tailwind-CSS\images\lion-2820443.jpg" alt="Lion" class="transition-transform duration-1000 ease-linear hover:scale-110">
+                </div>
+
+                <!-- Ease In -->
+                <div class="gallery-item bg-white/10 backdrop-blur-lg rounded-2xl overflow-hidden h-64">
+                    <div class="animation-label">Ease: In</div>
+                    <img src="D:\ITOL Diploma\Tailwind-CSS\images\leopard-163035.jpg" alt="Leopard" class="transition-transform duration-1000 ease-in hover:scale-110">
+                </div>
+
+                <!-- Ease Out -->
+                <div class="gallery-item bg-white/10 backdrop-blur-lg rounded-2xl overflow-hidden h-64">
+                    <div class="animation-label">Ease: Out</div>
+                    <img src="D:\ITOL Diploma\Tailwind-CSS\images\lynx-8443540.jpg" alt="Lynx" class="transition-transform duration-1000 ease-out hover:scale-110">
+                </div>
+
+                <!-- Ease In Out -->
+                <div class="gallery-item bg-white/10 backdrop-blur-lg rounded-2xl overflow-hidden h-64">
+                    <div class="animation-label">Ease: In-Out</div>
+                    <img src="D:\ITOL Diploma\Tailwind-CSS\images\elephants-1900332.jpg" alt="Elephants" class="transition-transform duration-1000 ease-in-out hover:scale-110">
+                </div>
+            </div>
+        </section>
+
+        <!-- Combined Animations -->
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold text-white mb-6 border-b-2 border-emerald-500 pb-2">
+                10. Combined Complex Animations
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Scale + Rotate + Glow -->
+                <div class="gallery-item bg-white/10 backdrop-blur-lg rounded-2xl overflow-hidden h-80 group">
+                    <div class="animation-label">Hover: Scale + Rotate + Shadow</div>
+                    <img src="D:\ITOL Diploma\Tailwind-CSS\images\kingfisher-9399869.jpg" alt="Kingfisher" class="transition-all duration-500 group-hover:scale-110 group-hover:rotate-6 group-hover:shadow-2xl group-hover:shadow-blue-500/50">
+                </div>
+
+                <!-- Translate + Skew + Brightness -->
+                <div class="gallery-item bg-white/10 backdrop-blur-lg rounded-2xl overflow-hidden h-80 group">
+                    <div class="animation-label">Hover: Translate + Skew + Brightness</div>
+                    <img src="D:\ITOL Diploma\Tailwind-CSS\images\owl-9294302.jpg" alt="Deer" class="transition-all duration-500 group-hover:-translate-y-4 group-hover:skew-x-3 group-hover:brightness-125">
+                </div>
+
+                <!-- Scale + Grayscale + Blur -->
+                <div class="gallery-item bg-white/10 backdrop-blur-lg rounded-2xl overflow-hidden h-80 group">
+                    <div class="animation-label">Hover: Scale + Grayscale + Blur</div>
+                    <img src="D:\ITOL Diploma\Tailwind-CSS\images\rabbit-9926492.jpg" alt="Gazelle" class="transition-all duration-500 group-hover:scale-105 group-hover:grayscale group-hover:blur-sm">
+                </div>
+            </div>
+        </section>
+
+        <!-- Animation Duration Variations -->
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold text-white mb-6 border-b-2 border-violet-500 pb-2">
+                11. Duration Variations (Same Animation, Different Speeds)
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Fast -->
+                <div class="gallery-item bg-white/10 backdrop-blur-lg rounded-2xl overflow-hidden h-64">
+                    <div class="animation-label">Duration: Fast (0.3s)</div>
+                    <img src="D:\ITOL Diploma\Tailwind-CSS\images\squirrel-3662681.jpg" alt="Buzzard" class="transition-transform duration-300 hover:scale-110">
+                </div>
+
+                <!-- Normal -->
+                <div class="gallery-item bg-white/10 backdrop-blur-lg rounded-2xl overflow-hidden h-64">
+                    <div class="animation-label">Duration: Normal (0.5s)</div>
+                    <img src="D:\ITOL Diploma\Tailwind-CSS\images\sparrow-9719599.jpg" alt="Fox" class="transition-transform duration-500 hover:scale-110">
+                </div>
+
+                <!-- Slow -->
+                <div class="gallery-item bg-white/10 backdrop-blur-lg rounded-2xl overflow-hidden h-64">
+                    <div class="animation-label">Duration: Slow (1s)</div>
+                    <img src="D:\ITOL Diploma\Tailwind-CSS\images\rabbit-9926492.jpg" alt="Lion" class="transition-transform duration-1000 hover:scale-110">
+                </div>
+
+                <!-- Very Slow -->
+                <div class="gallery-item bg-white/10 backdrop-blur-lg rounded-2xl overflow-hidden h-64">
+                    <div class="animation-label">Duration: Very Slow (2s)</div>
+                    <img src="D:\ITOL Diploma\Tailwind-CSS\images\sparrow-9719599.jpg" alt="Leopard" class="transition-transform duration-2000 hover:scale-110">
+                </div>
+            </div>
+        </section>
+
+        <!-- Animation Delays -->
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold text-white mb-6 border-b-2 border-rose-500 pb-2">
+                12. Animation Delays (Staggered Loading)
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="gallery-item bg-white/10 backdrop-blur-lg rounded-2xl overflow-hidden h-72 delay-0s">
+                    <div class="animation-label">Delay: 0s</div>
+                    <img src="D:\ITOL Diploma\Tailwind-CSS\images\zebras-4258909.jpg" alt="Lynx">
+                </div>
+
+                <div class="gallery-item bg-white/10 backdrop-blur-lg rounded-2xl overflow-hidden h-72 delay-0-3s">
+                    <div class="animation-label">Delay: 0.3s</div>
+                    <img src="D:\ITOL Diploma\Tailwind-CSS\images\rabbit-9926492.jpg" alt="Elephants">
+                </div>
+
+                <div class="gallery-item bg-white/10 backdrop-blur-lg rounded-2xl overflow-hidden h-72 delay-0-6s">
+                    <div class="animation-label">Delay: 0.6s</div>
+                    <img src="D:\ITOL Diploma\Tailwind-CSS\images\lynx-8443540.jpg" alt="Kingfisher">
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <div class="text-center py-8 text-slate-400">
+            <p class="text-lg">Complete Tailwind CSS Animation Showcase</p>
+            <p class="text-sm mt-2">Click any image to restart its animation</p>
+        </div>
+    </div>
+
+    <script>
+        // Restart animation on click
+        document.querySelectorAll('.gallery-item').forEach(item => {
+            item.addEventListener('click', function() {
+                const img = this.querySelector('img');
+                const animationClasses = Array.from(img.classList).filter(cls => cls.startsWith('animate-'));
+                
+                // Remove and re-add animation classes
+                animationClasses.forEach(cls => {
+                    img.classList.remove(cls);
+                });
+                
+                // Force reflow
+                void img.offsetWidth;
+                
+                // Re-add animation classes
+                animationClasses.forEach(cls => {
+                    img.classList.add(cls);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
